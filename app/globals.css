@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffaf4;
+  --background-soft: rgba(255, 248, 239, 0.8);
+  --card: rgba(255, 252, 247, 0.76);
+  --card-strong: rgba(255, 248, 242, 0.96);
+  --stroke: rgba(135, 154, 139, 0.2);
+  --text-main: #4e5c50;
+  --text-soft: #7a887b;
+  --mint: #bfe4d1;
+  --mint-strong: #8bc9af;
+  --powder: #f2d7dd;
+  --rose: #efc6cc;
+  --blue: #dcecf4;
+  --sage: #a8bda9;
+  --shadow: 0 24px 80px rgba(124, 142, 123, 0.14);
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 231, 0.38), transparent 30%),
+    radial-gradient(circle at top right, rgba(207, 245, 231, 0.34), transparent 28%),
+    linear-gradient(180deg, #fffdf9 0%, #fff7ef 100%);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.65), rgba(255, 247, 239, 0.4)),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8), transparent 22%),
+    radial-gradient(circle at 80% 10%, rgba(220, 236, 244, 0.45), transparent 20%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(168, 189, 169, 0.13) 0 2px, transparent 3px),
+    radial-gradient(circle at 83% 14%, rgba(239, 198, 204, 0.15) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 73%, rgba(191, 228, 209, 0.15) 0 2px, transparent 3px),
+    radial-gradient(circle at 32% 80%, rgba(243, 232, 226, 0.55) 0 1px, transparent 2px),
+    linear-gradient(125deg, transparent 0 47%, rgba(168, 189, 169, 0.05) 47% 49%, transparent 49% 100%),
+    linear-gradient(65deg, transparent 0 55%, rgba(239, 198, 204, 0.05) 55% 57%, transparent 57% 100%),
+    radial-gradient(circle at 20% 40%, transparent 0 30px, rgba(168, 189, 169, 0.04) 31px 32px, transparent 33px),
+    radial-gradient(circle at 78% 62%, transparent 0 26px, rgba(239, 198, 204, 0.045) 27px 28px, transparent 29px);
+  opacity: 0.92;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 10% 85%, rgba(191, 228, 209, 0.16), transparent 18%),
+    radial-gradient(circle at 90% 85%, rgba(239, 198, 204, 0.16), transparent 18%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse-drop {
+  0% {
+    transform: translateY(-5px) scale(0.82);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float-in {
+  animation: float-in 0.7s ease-out both;
+}
+
+.animate-soft-bounce {
+  animation: soft-bounce 1.8s ease-in-out infinite;
+}
+
+.animate-pulse-drop {
+  animation: pulse-drop 0.25s ease-out both;
+}
